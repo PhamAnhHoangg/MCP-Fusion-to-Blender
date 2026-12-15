@@ -1,0 +1,13 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "addin",
+  "id": "6d3f1c2a-5b7e-4a8f-9c1d-2e4f6a8b0c13",
+  "author": "Hai",
+  "description": {
+    "": "Spin the model left to right like a turntable until you click in the view."
+  },
+  "version": "0.3.0",
+  "runOnStartup": false,
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

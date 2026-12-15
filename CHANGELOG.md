@@ -2,6 +2,15 @@
 
 Each change bumps the plugin version in `.claude-plugin/plugin.json`. Add a row to the README's Changelog table and rebuild the zip after every bump.
 
+## 0.3.0 (2026-12-15)
+
+### Added
+- `fusion-attach-parts` skill: **merge** snaps an attachment (e.g. a camera wrist) onto a mounting face (e.g. the ABB robot hand) with a rigid joint after checking the bolt pattern; **non-merge** places it 30 mm to the left (or a side and gap the user names). Attachments made of many small pieces are laid out on the right, front and back of the blueprint, with pieces grouped on the same side on request.
+- `fusion-blueprint-orientation` skill: on request, turns a company blueprint into the correct 3-plane order (base on XY, +Z up, front facing -Y), on a copy, and reports the rotation.
+- `smart-slicing` skill: exports STL and slices with PrusaSlicer's command line (free) using 15 % gyroid infill (honeycomb on request), 2 walls, 4/3 top/bottom layers and a 5 mm brim. About 62 % less filament than 100 % infill on a test cube.
+- `photo-measure` skill: uses a part from the Fusion library as the ruler in a photo to estimate lengths and describe the setup, with an accuracy range; keeps `fusion2blender/library.md`.
+- `fusion-spin-view` skill and the `F2BSpinView` Fusion add-in: spins the view left to right like a turntable until the user clicks in the view or presses Esc.
+
 ## 0.2.10 (2026-11-27)
 
 ### Added
