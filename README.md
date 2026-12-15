@@ -10,6 +10,11 @@ Everything here is free.
 | --- | --- |
 | `skills/fusion-3d-print-design` | Design rules for Fusion: parameters, constraints, components vs bodies, joints, and 3D-printing rules (overhangs, clearances, threads) |
 | `skills/blender-showcase` | Studio lighting, materials, turntable / exploded-view / camera recipes, and MP4 render settings for Blender |
+| `skills/fusion-attach-parts` | Merge an attachment onto a part (rigid joint on matching faces) or non-merge it beside the part; lays out multi-piece attachments right / front / back |
+| `skills/fusion-blueprint-orientation` | Turns a company blueprint into the correct 3-plane order (Z up, front facing -Y), on request |
+| `skills/smart-slicing` | STL export and PrusaSlicer command-line slicing with 15 % gyroid or honeycomb infill, thin walls and a 5 mm brim |
+| `skills/photo-measure` | Real sizes from a photo, using a known library part as the ruler |
+| `skills/fusion-spin-view` | Spins the Fusion view left to right until you click; ships the small `F2BSpinView` add-in |
 | `skills/fusion-to-blender` | The pipeline: export from Fusion (FBX / OBJ), import and fix scale in Blender, animate, render |
 | `.mcp.json` | Connects Claude to Blender through [MCP for Blender](https://github.com/ahujasid/blender-mcp) (MIT), telemetry off |
 
@@ -20,7 +25,9 @@ Fusion is reached through Autodesk's own Fusion MCP server, which is built into 
 1. **uv** (runs the Blender MCP server): `winget install --id=astral-sh.uv -e`, then open a new terminal. C: is tight on this PC, so keep its cache on E:: `setx UV_CACHE_DIR E:\uv-cache`.
 2. **Fusion MCP** (built in): in Fusion, profile icon > Preferences > General > API > tick **Fusion MCP Server** > Apply. Then add the "Autodesk Fusion" connector in Claude.
 3. **Blender add-on**: run `uvx mcp-for-blender install-addon`, then in Blender: Edit > Preferences > Add-ons > enable "MCP for Blender". In the 3D viewport press N, open the MCP for Blender tab, click **Start MCP Server**.
-4. **Install this plugin**: build the zip (below) and add `dist\fusion-to-blender.plugin` to Claude.
+4. **Slicer (optional)**: `winget install --id Prusa3D.PrusaSlicer -e` for the smart-slicing skill.
+5. **Spin View add-in (optional)**: copy `skills/fusion-spin-view/addin/F2BSpinView` to `%APPDATA%\Autodesk\Autodesk Fusion 360\API\AddIns\`, then in Fusion press Shift+S > Add-Ins > F2BSpinView > tick Run on Startup > Run.
+6. **Install this plugin**: build the zip (below) and add `dist\fusion-to-blender.plugin` to Claude.
 
 ## Build the plugin zip
 
@@ -36,6 +43,7 @@ Latest first. Full details in [CHANGELOG.md](CHANGELOG.md).
 
 | Version | Type | What changed |
 | --- | --- | --- |
+| 0.3.0 | Added | Five new skills: merge / non-merge attachments, blueprint 3-plane orientation, smart slicing (15 % infill, thin walls, brim), sizes from a photo, and spin-until-click with a Fusion add-in |
 | 0.2.10 | Added | All 53 video tips mapped in `references/53-tips.md`; rules added for the ones that were missing |
 | 0.2.9 | Added | Files on disk go in `fusion2blender/<project>/` with the same five folders and names as in Fusion |
 | 0.2.8 | Added | Find designs by name in every project and folder; rename on request with a clash check; names follow `<project>-<component>-<large piece>-<version or date>` |
