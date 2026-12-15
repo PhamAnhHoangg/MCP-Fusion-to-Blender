@@ -60,6 +60,9 @@ def run(context=None):
     ui = app.userInterface
     try:
         design = adsk.fusion.Design.cast(app.activeProduct)
+        if design is None:  # activeProduct can be empty when run through the MCP
+            design = adsk.fusion.Design.cast(
+                app.activeDocument.products.itemByProductType('DesignProductType'))
         root = design.rootComponent
         is_param = design.designType == adsk.fusion.DesignTypes.ParametricDesignType
         src = _source_bodies(root)

@@ -2,6 +2,11 @@
 
 Each change bumps the plugin version in `.claude-plugin/plugin.json`. Add a row to the README's Changelog table and rebuild the zip after every bump.
 
+## 0.4.1 (2026-12-15)
+
+### Fixed
+- `split_body_types.py` found no design when run through the Fusion MCP, because `activeProduct` came back empty: it now falls back to the active document's design. Tested on gripper_with_zed_wrist_parts (39 bodies).
+
 ## 0.4.0 (2026-12-15)
 
 ### Added
