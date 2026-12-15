@@ -2,6 +2,11 @@
 
 Each change bumps the plugin version in `.claude-plugin/plugin.json`. Add a row to the README's Changelog table and rebuild the zip after every bump.
 
+## 0.3.1 (2026-12-15)
+
+### Added
+- `fusion-body-types` skill and `split_body_types.py`: copies a design into four components side by side, one per Fusion body type (solid, surface, form, mesh). Form is left for a hand conversion with written steps, because the API cannot make T-splines from a solid.
+
 ## 0.3.0 (2026-12-15)
 
 ### Added
