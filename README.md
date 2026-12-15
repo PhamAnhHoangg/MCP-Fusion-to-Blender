@@ -19,6 +19,7 @@ Everything here is free.
 | `skills/fusion-feature-order` | Which feature to use first (extrude, revolve, sweep, loft, patch), building from a picture, and undo newest-first |
 | `skills/fusion-extrude`, `-revolve`, `-sweep`, `-loft`, `-patch` | One skill per shape feature |
 | `skills/fusion-solid-body`, `-surface-body`, `-form-body`, `-mesh-body` | One skill per body type |
+| `skills/fusion-build-timelapse` | After a build, a captioned MP4 that plays the timeline step by step |
 | `skills/fusion-to-blender` | The pipeline: export from Fusion (FBX / OBJ), import and fix scale in Blender, animate, render |
 | `.mcp.json` | Connects Claude to Blender through [MCP for Blender](https://github.com/ahujasid/blender-mcp) (MIT), telemetry off |
 
@@ -47,6 +48,7 @@ Latest first. Full details in [CHANGELOG.md](CHANGELOG.md).
 
 | Version | Type | What changed |
 | --- | --- | --- |
+| 0.5.0 | Added | Build timelapse video, builds follow the feature order, new objects start next to the original, pieces sharing a side never touch |
 | 0.4.1 | Fixed | The body-types split found no design when run through the Fusion MCP: it now reads the active document's design |
 | 0.4.0 | Added | A skill for each body type and each shape feature, the feature priority order, and step-by-step undo newest-first |
 | 0.3.1 | Added | Split a design into solid, surface, form and mesh versions side by side |
