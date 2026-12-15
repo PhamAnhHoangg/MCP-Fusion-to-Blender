@@ -2,6 +2,20 @@
 
 Each change bumps the plugin version in `.claude-plugin/plugin.json`. Add a row to the README's Changelog table and rebuild the zip after every bump.
 
+## 0.6.0 (2026-12-15)
+
+### Added
+- `fusion-curve-object` (tips 2, 15, 17): which curve goes where, curves as the last named steps, editing a curve instead of stacking a new one.
+- `fusion-six-views` (tip 3) with `six_views.py` (Fusion: front, back, left, right, top, bottom and iso pictures) and `make_sheet.py` (one labelled sheet). Tested on gripper_with_zed_wrist_parts-body_types.
+- `fusion-constraints` (tips 9, 10): every constraint with its API call, parameter-driven fully constrained sketches, changing a size by one parameter.
+- `fusion-move-rotate` (tip 11): move or rotate a body, component or face as one named Move step.
+- `fusion-transparent` (tip 19, Hai's version): body opacity with visible edges to check a fit, plus hide and show. Tested: body opacity shows, occurrence opacity does not by default.
+
+### Changed
+- Holes: never the Hole tool, always sketch + extrude cut (tip 4), in fusion-3d-print-design, fusion-feature-order and fusion-constraints.
+- `fusion-build-timelapse`: step lines can carry the keyboard shortcut (tips 5-8) when the user wants to learn the manual way.
+- 53-tips map updated for tips 1-19.
+
 ## 0.5.0 (2026-12-15)
 
 ### Added

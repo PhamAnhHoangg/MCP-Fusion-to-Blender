@@ -7,24 +7,24 @@ Status: **rule** = a rule in SKILL.md that Claude follows through the API. **man
 | # | Level | Tip | Status |
 |---|---|---|---|
 | 1 | Beginner | Sketch, then extrude | rule |
-| 2 | Beginner | Curves make designs look professional | rule (fillets and chamfers) |
-| 3 | Beginner | View Cube for standard views | manual (Claude uses screenshot directions) |
-| 4 | Beginner | Use sketches, not the Hole tool | rule |
+| 2 | Beginner | Curves make designs look professional | skill: fusion-curve-object |
+| 3 | Beginner | View Cube for standard views | skill: fusion-six-views (all six sides as pictures) |
+| 4 | Beginner | Use sketches, not the Hole tool | rule: never the Hole tool (fusion-constraints) |
 | 5 | Beginner | S opens the shortcut menu | manual |
 | 6 | Beginner | T creates a sketch | manual |
-| 7 | Beginner | L for lines, click and hold for an arc | manual |
-| 8 | Beginner | C circles, R rectangles | manual |
-| 9 | Beginner | Fully constrain sketches | rule |
-| 10 | Beginner | Learn all the constraints | rule (constraint list) |
-| 11 | Beginner | Right-click a face to move or rotate it | rule (Move feature) |
+| 7 | Beginner | L for lines, click and hold for an arc | manual; named in timelapse step lines |
+| 8 | Beginner | C circles, R rectangles | manual; named in timelapse step lines |
+| 9 | Beginner | Fully constrain sketches | skill: fusion-constraints |
+| 10 | Beginner | Learn all the constraints | skill: fusion-constraints (constraint table, change sizes by parameter) |
+| 11 | Beginner | Right-click a face to move or rotate it | skill: fusion-move-rotate |
 | 12 | Beginner | Look At a face | rule (screenshot direction) |
 | 13 | Beginner | Tab cycles dialog fields | manual |
-| 14 | Beginner | Select a line to see its length | rule (measure and report) |
-| 15 | Beginner | Press-pull to adjust curves | rule (edit the original step) |
+| 14 | Beginner | Select a line to see its length | rule (measure and report); from pictures: photo-measure |
+| 15 | Beginner | Press-pull to adjust curves | in fusion-curve-object (edit the original curve) |
 | 16 | Beginner | Layout grid and grid snapping | manual |
-| 17 | Beginner | F for fillet | rule |
+| 17 | Beginner | F for fillet | in fusion-curve-object |
 | 18 | Beginner | Use the timeline | rule |
-| 19 | Beginner | V hides, Unhide All shows | rule (visibility) |
+| 19 | Beginner | V hides, Unhide All shows | skill: fusion-transparent (see-through with edges, or hide) |
 | 20 | Beginner | X for construction lines | rule |
 | 21 | Beginner | E to extrude | manual |
 | 22 | Beginner | Organize components or bodies in groups | rule |

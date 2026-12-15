@@ -16,6 +16,11 @@ Everything here is free.
 | `skills/photo-measure` | Real sizes from a photo, using a known library part as the ruler |
 | `skills/fusion-spin-view` | Spins the Fusion view left to right until you click; ships the small `F2BSpinView` add-in |
 | `skills/fusion-body-types` | Copies a design into one version per body type (solid, surface, form, mesh), side by side |
+| `skills/fusion-curve-object` | Fillets, rounded corners and chamfers that make a part look finished, added last; edit them instead of stacking new ones |
+| `skills/fusion-six-views` | Pictures of the object from front, back, left, right, top, bottom (+ iso) on one labelled sheet |
+| `skills/fusion-constraints` | All sketch constraints, fully constrained sketches driven by parameters, sizes changed by one number, no Hole tool |
+| `skills/fusion-move-rotate` | Move or rotate a body, component or face as one named timeline step |
+| `skills/fusion-transparent` | Make a part see-through with edges kept (to check a fit), or hide and show it |
 | `skills/fusion-feature-order` | Which feature to use first (extrude, revolve, sweep, loft, patch), building from a picture, and undo newest-first |
 | `skills/fusion-extrude`, `-revolve`, `-sweep`, `-loft`, `-patch` | One skill per shape feature |
 | `skills/fusion-solid-body`, `-surface-body`, `-form-body`, `-mesh-body` | One skill per body type |
@@ -48,6 +53,7 @@ Latest first. Full details in [CHANGELOG.md](CHANGELOG.md).
 
 | Version | Type | What changed |
 | --- | --- | --- |
+| 0.6.0 | Added | Skills from tips 1-19: curve object, six-view pictures, constraints, move/rotate, transparent; no Hole tool |
 | 0.5.0 | Added | Build timelapse video, builds follow the feature order, new objects start next to the original, pieces sharing a side never touch |
 | 0.4.1 | Fixed | The body-types split found no design when run through the Fusion MCP: it now reads the active document's design |
 | 0.4.0 | Added | A skill for each body type and each shape feature, the feature priority order, and step-by-step undo newest-first |
