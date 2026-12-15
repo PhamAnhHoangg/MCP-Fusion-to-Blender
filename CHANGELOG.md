@@ -2,6 +2,11 @@
 
 Each change bumps the plugin version in `.claude-plugin/plugin.json`. Add a row to the README's Changelog table and rebuild the zip after every bump.
 
+## 0.6.2 (2026-12-15)
+
+### Changed
+- `split_body_types.py` fills `3-form` instead of leaving it empty: one T-spline box per body, sized to its bounding box, in a form feature named `form: sculpt blocks` (purple, labelled FORM (rough)). Tested on gripper_with_zed_wrist_parts-body_types (39 form bodies).
+
 ## 0.6.1 (2026-12-15)
 
 ### Changed

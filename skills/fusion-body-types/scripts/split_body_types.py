@@ -3,7 +3,8 @@
 Makes four components side by side along +X, each holding a copy:
   1-solid    solid bodies (blue in the browser)
   2-surface  the same shape as surface bodies (Unstitch)
-  3-form     empty, with steps to convert to T-spline by hand (no API for it)
+  3-form     a rough T-spline version: one smooth form block per body, sized
+             to its bounding box (the API cannot convert a solid exactly)
   4-mesh     triangle mesh bodies
 The original bodies are not changed. Run through the Fusion MCP, or as a
 script (Shift+S > Scripts > + > this file's folder > Run).
@@ -90,7 +91,7 @@ def _paint(app, design, occ):
 
 def _labels(root, src_box, step):
     """Sketch text on the ground in front of each version."""
-    names = ['ORIGINAL', 'SOLID', 'SURFACE', 'FORM (by hand)', 'MESH']
+    names = ['ORIGINAL', 'SOLID', 'SURFACE', 'FORM (rough)', 'MESH']
     cx0 = (src_box.minPoint.x + src_box.maxPoint.x) / 2
     y = src_box.minPoint.y - 2.0
     sk = root.sketches.add(root.xYConstructionPlane)
@@ -139,9 +140,28 @@ def run(context=None):
         n_surf = sum(1 for b in surf.component.bRepBodies if not b.isSolid)
         report.append('2-surface: %d surface bodies' % n_surf)
 
-        # 3-form: placeholder, T-splines can't be made from a solid by the API
+        # 3-form: the API can't convert a solid to T-splines, so build a rough
+        # sculpt: one T-spline box per body, sized to its bounding box
         form = _new_component(root, '3-form', step * 3)
-        report.append('3-form: empty, convert by hand (see the skill)')
+        ff = form.component.features.formFeatures.add()
+        ff.startEdit()
+        xd = adsk.core.Vector3D.create(1, 0, 0)
+        yd = adsk.core.Vector3D.create(0, 1, 0)
+        for b in src:
+            bb = b.boundingBox
+            sx = max(bb.maxPoint.x - bb.minPoint.x, 0.05)
+            sy = max(bb.maxPoint.y - bb.minPoint.y, 0.05)
+            sz = max(bb.maxPoint.z - bb.minPoint.z, 0.05)
+            big = max(sx, sy, sz)
+            inp = ff.tSplineBodies.createBoxInput(bb.minPoint.copy(), xd, yd, sx, sy, sz)
+            inp.xFaceCount = 2 if sx > big / 2 else 1
+            inp.yFaceCount = 2 if sy > big / 2 else 1
+            inp.zFaceCount = 2 if sz > big / 2 else 1
+            ff.tSplineBodies.addByShapeInput(inp)
+        ff.finishEdit()
+        ff.timelineObject.name = 'form: sculpt blocks'
+        report.append('3-form: %d rough T-spline bodies (sculpt further by hand)'
+                      % form.component.bRepBodies.count)
 
         # 4-mesh: tessellate each body and add it as a mesh body
         mesh = _new_component(root, '4-mesh', step * 4)
