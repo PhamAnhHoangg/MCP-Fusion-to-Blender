@@ -12,6 +12,8 @@ Words used below:
 - **Attachment**: the part being added. It may be one body or many smaller pieces.
 - Directions are in the design's own axes after the blueprint is upright (see the fusion-blueprint-orientation skill if it is not): **left = -X, right = +X, front = -Y, back = +Y, up = +Z**.
 
+New attachments always start next to the original object (the target), never at the origin: non-merge placement below is the starting position until the user says merge.
+
 ## Before either mode
 1. Put both into one assembly design in the project's `assemblies` folder (fusion-3d-print-design skill, Project folders). Insert each as its own component (`rootComponent.occurrences.addExistingComponent` or insert the saved design), never as loose bodies, so the original files stay unchanged.
 2. Ground the target (`occurrence.isGrounded = True`).
@@ -41,9 +43,10 @@ When the attachment is several bodies or components (bolts, spacers, clips, plat
 1. **Sides**: right (+X), front (-Y) and back (+Y) of the target's bounding box. Left stays free for the main attachment in non-merge mode.
 2. **Default split**: sort pieces largest first by bounding-box volume and deal them in turn to right, front, back, so each side gets a similar share.
 3. **Grouping on request**: when the user says some pieces go together ("all screws on the front", "spacers and clips on the same side"), put those on that side first, then deal the rest as above. Identical pieces (same name stem or same size within 0.1 mm) always stay together.
-4. **On each side**: a row starting at the target's corner, 10 mm between pieces, 30 mm from the target, all resting on the ground plane (min Z = target's min Z). If a row gets longer than the target's side, start a second row 10 mm further out.
-5. Keep each piece's orientation unless the user asks to lay them flat for printing.
-6. Group them in a browser folder per side (`attachment-right`, `attachment-front`, `attachment-back`) and list who went where in the reply.
+4. **Too many pieces for one per side**: several pieces share a side, but never touch each other or the target. Keep at least 10 mm between any two bounding boxes, then check: no two bounding boxes may overlap or meet, and an interference check on the side's pieces must come back empty. If anything touches, move it outwards and check again.
+5. **On each side**: a row starting at the target's corner, 10 mm between pieces, 30 mm from the target, all resting on the ground plane (min Z = target's min Z). If a row gets longer than the target's side, start a second row 10 mm further out.
+6. Keep each piece's orientation unless the user asks to lay them flat for printing.
+7. Group them in a browser folder per side (`attachment-right`, `attachment-front`, `attachment-back`) and list who went where in the reply.
 
 ## After placing
 - Save the assembly (`doc.save('merge: <attachment> on <target>')` or `'non-merge ...'`) and name it in the house style, e.g. `abb-camera_wrist-irb_hand-v1`.

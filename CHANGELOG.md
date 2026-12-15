@@ -2,6 +2,14 @@
 
 Each change bumps the plugin version in `.claude-plugin/plugin.json`. Add a row to the README's Changelog table and rebuild the zip after every bump.
 
+## 0.5.0 (2026-12-15)
+
+### Added
+- `fusion-build-timelapse` skill: `capture_timeline.py` saves one picture per timeline step (camera fixed, design unchanged) and `make_timelapse.py` turns them into a captioned MP4 ("Step 3/12: Revolve - lens ring") with free Python packages.
+- Builds follow the feature order in the timeline, each step is announced as it is made, and a timelapse is shown at the end.
+- New objects made for an existing one start next to it (30 mm left), never at the origin.
+- Multi-piece attachments: when pieces share a side they keep at least 10 mm apart, checked with bounding boxes and an interference check.
+
 ## 0.4.1 (2026-12-15)
 
 ### Fixed

@@ -27,6 +27,13 @@ When the user sends a picture of a part (or a sketch, or a product photo) and as
 ## Many small steps
 Every object is built as several named steps (sketch, then feature, then fillet...) rather than one big script, and the design is saved after each piece. Keep a numbered list of the steps you made in this chat, newest last.
 
+- **Timeline follows the order**: the timeline reads in the same priority order as the plan (all extrudes, then revolves, sweeps, lofts, patches, then fillets and chamfers), each feature named after its piece.
+- **Say each step as you make it**, one line: "3. Revolve: lens ring, 20 mm across".
+- **Show it at the end**: make the build timelapse video (fusion-build-timelapse skill) so the user sees what was created and in which order.
+
+## Where new objects start
+A new object made for an existing one (an attachment, a bracket, an adapter) always starts next to that original object, never at the origin or far away: 30 mm to its left, bottoms level, unless the user says merge (fusion-attach-parts). If the new object is made of layers or many small pieces, lay them out around the original as fusion-attach-parts describes.
+
 ## Undo
 When the user dislikes something and asks to undo:
 1. Work through that list **in reverse**: the newest step first. Because pieces are built in priority order, the last-added details (patches, lofts) are undone before the base extrudes.
