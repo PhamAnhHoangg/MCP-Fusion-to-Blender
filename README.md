@@ -47,6 +47,7 @@ Latest first. Full details in [CHANGELOG.md](CHANGELOG.md).
 
 | Version | Type | What changed |
 | --- | --- | --- |
+| 0.4.1 | Fixed | The body-types split found no design when run through the Fusion MCP: it now reads the active document's design |
 | 0.4.0 | Added | A skill for each body type and each shape feature, the feature priority order, and step-by-step undo newest-first |
 | 0.3.1 | Added | Split a design into solid, surface, form and mesh versions side by side |
 | 0.3.0 | Added | Five new skills: merge / non-merge attachments, blueprint 3-plane orientation, smart slicing (15 % infill, thin walls, brim), sizes from a photo, and spin-until-click with a Fusion add-in |
