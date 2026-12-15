@@ -15,6 +15,7 @@ Everything here is free.
 | `skills/smart-slicing` | STL export and PrusaSlicer command-line slicing with 15 % gyroid or honeycomb infill, thin walls and a 5 mm brim |
 | `skills/photo-measure` | Real sizes from a photo, using a known library part as the ruler |
 | `skills/fusion-spin-view` | Spins the Fusion view left to right until you click; ships the small `F2BSpinView` add-in |
+| `skills/fusion-body-types` | Copies a design into one version per body type (solid, surface, form, mesh), side by side |
 | `skills/fusion-to-blender` | The pipeline: export from Fusion (FBX / OBJ), import and fix scale in Blender, animate, render |
 | `.mcp.json` | Connects Claude to Blender through [MCP for Blender](https://github.com/ahujasid/blender-mcp) (MIT), telemetry off |
 
@@ -43,6 +44,7 @@ Latest first. Full details in [CHANGELOG.md](CHANGELOG.md).
 
 | Version | Type | What changed |
 | --- | --- | --- |
+| 0.3.1 | Added | Split a design into solid, surface, form and mesh versions side by side |
 | 0.3.0 | Added | Five new skills: merge / non-merge attachments, blueprint 3-plane orientation, smart slicing (15 % infill, thin walls, brim), sizes from a photo, and spin-until-click with a Fusion add-in |
 | 0.2.10 | Added | All 53 video tips mapped in `references/53-tips.md`; rules added for the ones that were missing |
 | 0.2.9 | Added | Files on disk go in `fusion2blender/<project>/` with the same five folders and names as in Fusion |
