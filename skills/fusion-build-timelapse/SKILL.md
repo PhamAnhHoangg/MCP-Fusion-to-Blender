@@ -8,7 +8,7 @@ description: This skill should be used after Claude builds or changes an object 
 After building an object, show the user what was created and in what order: a short MP4 that plays the timeline one step at a time, with a caption per step ("Step 3/12: Revolve - lens ring"). Everything used is free.
 
 ## While building
-Follow fusion-feature-order: pieces in priority order (extrude, revolve, sweep, loft, patch), one named timeline feature per step. Name every feature (`feature.name = 'lens ring'`), because the names become the captions. Tell the user each step in one line as you make it ("3. Revolve: lens ring, 20 mm across"), and keep that numbered list.
+Follow fusion-feature-order: pieces in priority order (extrude, revolve, sweep, loft, patch), one named timeline feature per step. Name every feature (`feature.name = 'lens ring'`), because the names become the captions. Tell the user each step in one line as you make it ("3. Revolve: lens ring, 20 mm across"), and keep that numbered list. When the user wants to learn to do it by hand, add the keyboard shortcut for the step to the line (tips 5-8: S shortcut menu, T sketch, L line, C circle, R rectangle, E extrude, F fillet), so the video doubles as a lesson.
 
 ## After building
 1. Note the timeline index where this chat's work started (the timeline count before the first step), so the video shows only the new steps.

@@ -24,6 +24,8 @@ When the user sends a picture of a part (or a sketch, or a product photo) and as
 3. Get sizes from the user, a library part in the picture (photo-measure skill) or a calibrated Canvas; never guess sizes silently.
 4. If the user only wants one of the five features done ("just revolve this"), do that one and nothing else.
 
+Holes are never made with the Hole tool: sketch the circle, dimension it, extrude-cut it (fusion-constraints). Curves come last (fusion-curve-object).
+
 ## Many small steps
 Every object is built as several named steps (sketch, then feature, then fillet...) rather than one big script, and the design is saved after each piece. Keep a numbered list of the steps you made in this chat, newest last.
 
