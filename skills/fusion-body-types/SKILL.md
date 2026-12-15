@@ -26,3 +26,5 @@ Hai designs a part in each before finalising it as a solid. When asked, make one
    4. Finish Form.
 4. Report the body count in each component and take a screenshot from the front so the four sit in a row.
 5. Leave the solid as the master: changes go into the solid, then re-run the split.
+
+Each body type has its own skill for working in it: fusion-solid-body, fusion-surface-body, fusion-form-body, fusion-mesh-body.

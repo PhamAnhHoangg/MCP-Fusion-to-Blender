@@ -2,6 +2,13 @@
 
 Each change bumps the plugin version in `.claude-plugin/plugin.json`. Add a row to the README's Changelog table and rebuild the zip after every bump.
 
+## 0.4.0 (2026-12-15)
+
+### Added
+- One skill per body type: `fusion-solid-body`, `fusion-surface-body`, `fusion-form-body`, `fusion-mesh-body`.
+- One skill per shape feature: `fusion-extrude`, `fusion-revolve`, `fusion-sweep`, `fusion-loft`, `fusion-patch`.
+- `fusion-feature-order` skill: the feature priority (extrude, revolve, sweep, loft, patch), building a part from a picture piece by piece in that order, many small named steps, and undo newest-first, one step at a time.
+
 ## 0.3.1 (2026-12-15)
 
 ### Added

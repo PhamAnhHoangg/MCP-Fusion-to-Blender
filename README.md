@@ -16,6 +16,9 @@ Everything here is free.
 | `skills/photo-measure` | Real sizes from a photo, using a known library part as the ruler |
 | `skills/fusion-spin-view` | Spins the Fusion view left to right until you click; ships the small `F2BSpinView` add-in |
 | `skills/fusion-body-types` | Copies a design into one version per body type (solid, surface, form, mesh), side by side |
+| `skills/fusion-feature-order` | Which feature to use first (extrude, revolve, sweep, loft, patch), building from a picture, and undo newest-first |
+| `skills/fusion-extrude`, `-revolve`, `-sweep`, `-loft`, `-patch` | One skill per shape feature |
+| `skills/fusion-solid-body`, `-surface-body`, `-form-body`, `-mesh-body` | One skill per body type |
 | `skills/fusion-to-blender` | The pipeline: export from Fusion (FBX / OBJ), import and fix scale in Blender, animate, render |
 | `.mcp.json` | Connects Claude to Blender through [MCP for Blender](https://github.com/ahujasid/blender-mcp) (MIT), telemetry off |
 
@@ -44,6 +47,7 @@ Latest first. Full details in [CHANGELOG.md](CHANGELOG.md).
 
 | Version | Type | What changed |
 | --- | --- | --- |
+| 0.4.0 | Added | A skill for each body type and each shape feature, the feature priority order, and step-by-step undo newest-first |
 | 0.3.1 | Added | Split a design into solid, surface, form and mesh versions side by side |
 | 0.3.0 | Added | Five new skills: merge / non-merge attachments, blueprint 3-plane orientation, smart slicing (15 % infill, thin walls, brim), sizes from a photo, and spin-until-click with a Fusion add-in |
 | 0.2.10 | Added | All 53 video tips mapped in `references/53-tips.md`; rules added for the ones that were missing |
