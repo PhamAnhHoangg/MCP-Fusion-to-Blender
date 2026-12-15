@@ -53,6 +53,7 @@ Latest first. Full details in [CHANGELOG.md](CHANGELOG.md).
 
 | Version | Type | What changed |
 | --- | --- | --- |
+| 0.6.1 | Changed | Body-types split colour-codes and labels each version so solid and surface no longer look the same |
 | 0.6.0 | Added | Skills from tips 1-19: curve object, six-view pictures, constraints, move/rotate, transparent; no Hole tool |
 | 0.5.0 | Added | Build timelapse video, builds follow the feature order, new objects start next to the original, pieces sharing a side never touch |
 | 0.4.1 | Fixed | The body-types split found no design when run through the Fusion MCP: it now reads the active document's design |

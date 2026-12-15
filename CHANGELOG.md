@@ -2,6 +2,11 @@
 
 Each change bumps the plugin version in `.claude-plugin/plugin.json`. Add a row to the README's Changelog table and rebuild the zip after every bump.
 
+## 0.6.1 (2026-12-15)
+
+### Changed
+- `split_body_types.py` colour-codes the versions (solid blue, surface orange, form purple, mesh gold) and labels each one on the ground, because Fusion draws surfaces exactly like solids and the versions looked the same. Applied and checked on gripper_with_zed_wrist_parts-body_types.
+
 ## 0.6.0 (2026-12-15)
 
 ### Added

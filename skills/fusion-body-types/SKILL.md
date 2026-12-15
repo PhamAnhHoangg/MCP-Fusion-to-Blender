@@ -19,6 +19,7 @@ Hai designs a part in each before finalising it as a solid. When asked, make one
 ## Steps
 1. Open the design (e.g. the camera wrist) and save it first. Work in a copy in the `testing` folder if the user wants the original left alone; the script never changes the original bodies either way.
 2. Run `scripts/split_body_types.py` through the Fusion MCP (paste its code and call `run()`), or have the user run it from Shift+S > Scripts. It makes four components along +X, 30 mm apart: `1-solid`, `2-surface` (Unstitch), `3-form` (empty), `4-mesh` (high-quality tessellation).
+   Fusion draws a surface exactly like a solid, so without help the first versions look identical. The script therefore paints each version in its type's colour (solid blue, surface orange, form purple, mesh gold, as plain glossy plastics kept in the design) and writes ORIGINAL / SOLID / SURFACE / FORM (by hand) / MESH on the ground in front of each (sketch `body type labels`). Set `COLOR` or `LABELS` to False at the top to skip either. The mesh keeps Fusion's random face-group colours while face groups are shown; that patchwork is itself how a mesh looks.
 3. **Form by hand** (the API cannot turn a solid into a T-spline). Give the user these steps:
    1. Right-click `3-form` in the browser > Activate.
    2. Solid tab > Create > Create Form (opens the Form workspace).
